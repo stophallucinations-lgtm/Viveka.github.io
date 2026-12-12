@@ -373,12 +373,27 @@ section,
 }
 
 .pub-img {
-  background: linear-gradient(145deg, #961e68, #294f9d);
-  border-color: var(--rule);
+  width: 100%;
+  height: 240px;
+  min-height: 0;
+  padding: 0.75rem;
+  background: #ffffff;
+  border-right: 0;
+  border-bottom: 1px solid var(--rule);
   color: #fff;
 }
 
-.pub-body { background: #0b0b0d; }
+.pub-img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.pub-body {
+  flex: 1;
+  background: #0b0b0d;
+}
 .pub-title { font-weight: 500; }
 
 footer {
@@ -494,24 +509,24 @@ footer {
 }
 
 .tenure-hero-photo {
-  max-width: 1000px;
-  margin: clamp(2.5rem, 5vw, 4.5rem) auto 0;
+  max-width: 560px;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
   background: #0b0b0d;
-  border-radius: 22px;
+  border-radius: 20px;
 }
 
 .tenure-hero-photo img,
 .tenure-hero-photo .full-frame-photo {
   width: 100%;
   height: auto;
-  max-height: 680px;
+  max-height: 360px;
   aspect-ratio: auto;
   object-fit: contain;
   filter: none;
 }
 
 .page-section {
-  max-width: 1050px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: clamp(2.5rem, 5vw, 4rem) 0;
   border-top: 1px solid var(--rule);
@@ -569,11 +584,18 @@ footer {
 
 .pub-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .pub-card {
+  display: flex;
+  flex-direction: column;
   min-height: 200px;
   border-radius: 20px;
+}
+
+.pub-card-upcoming {
+  min-height: 0;
 }
 
 .recruitment-section > div[style*="max-width"] {
@@ -590,7 +612,7 @@ footer {
   border-radius: 20px !important;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1380px) {
   .page-section {
     width: calc(100% - 48px);
   }
@@ -624,6 +646,10 @@ footer {
   .intro-grid,
   .pub-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pub-img {
+    height: 190px;
   }
 
   .team-redirect {
